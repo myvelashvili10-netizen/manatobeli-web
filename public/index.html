@@ -1,0 +1,202 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Manatobeli </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero-section">
+    <nav class="navbar">
+        <h1 class="logo">Manatobeli</h1>
+        <div class="nav-links">
+    <button id="cart-trigger" class="header-cart-btn">
+        Cart (<span id="cart-count-nav">0</span>)
+    </button>
+</div>
+    </nav>
+
+    <div class="hero-content">
+        <div class="left-menu">
+            <ul>
+                <li><a href="#" class="active">Natal Chart</a></li>
+                <li><a href="#" onclick="openInfoModal('moonSign')">Calculate your moon sign</a></li>
+                <li><a href="#" onclick="openInfoModal('progression')">Natal Chart Progression</a></li>
+                <li><a href="#" onclick="openInfoModal('contact')">Contact Astrologer</a></li>
+            </ul>
+        </div>
+
+        <div class="right-menu">
+            <p class="track-title">Track The Moon</p>
+            <ul>
+                <li><a href="#" onclick="openInfoModal('Air')">Air</a></li>
+                <li><a href="#" onclick="openInfoModal('Fire')">Fire</a></li>
+                <li><a href="#" onclick="openInfoModal('Earth')">Earth</a></li>
+                <li><a href="#" onclick="openInfoModal('Water')">Water</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="moon-container">
+        <img src="images/monn.png" alt="Moon" class="hero-moon">
+    </div>
+</header>
+<main>
+    <section id="dedication-section" class="dedication-section">
+    <div class="dedication-container">
+        <div class="dedication-card fade-in-scroll">
+            <div class="card-inner">
+                <h3 class="dedication-title">Lunar Moments</h3>
+                <p class="dedication-text">
+                    These daily prompts and lunar moments are crafted with care, and I truly believe they can help you nurture a more meaningful relationship with your inner world and the universe around you.
+                </p>
+            </div>
+        </div>
+
+        <div class="dedication-card dedication-special fade-in-scroll">
+            <div class="card-inner">
+                <h3 class="dedication-title">In Loving Memory</h3>
+                <p class="dedication-text italic">
+                    This project is especially dear to my heart, as I dedicate it to my brother, <strong>George</strong> — whose Moon was in Cancer, the sign ruled by the Moon itself. He is the soul of this creation. 
+                </p>
+                <p class="dedication-text">
+                    Though no longer physically present, his spirit is always beside me, offering strength in moments of doubt. Through this calendar, he will also be by your side — lighting your path and guiding you gently forward. It is my greatest honor to let his spirit live on through every page.
+                </p>
+                <p class="signature">With love and gratitude,<br><strong>Manatobeli</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <div class="toolbar">
+        <input type="text" id="search" placeholder="Search for your moon...">
+        <select id="genre-filter">
+            <option value="all">ყველა სტილი</option>
+            <option value="Minimalist">Minimalist</option>
+            <option value="Cosmic">Cosmic</option>
+        </select>
+    </div>
+
+    <div id="product-grid" class="grid-container"></div>
+
+<div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+        <h2>თქვენი კალათა</h2>
+        <button id="close-cart-btn">&times;</button>
+    </div>
+    <div id="cart-items-list" class="cart-items-list"></div>
+    <div class="cart-footer">
+        <div class="total-row">ჯამი: <span id="cart-total-amount">0</span> GEL</div>
+        <button id="checkout-btn" class="checkout-btn">შეკვეთის გაფორმება</button>
+    </div>
+</div>
+<div id="cart-overlay" class="cart-overlay"></div>
+
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="close-modal-btn">&times;</span>
+        <div class="modal-body">
+            <div class="modal-image"><img id="modal-img" src="" alt=""></div>
+            <div class="modal-info">
+                <h2 id="modal-title"></h2>
+                <p id="modal-description"></p>
+                <p>ფასი: <span id="modal-price"></span> GEL</p>
+                <button id="modal-add-btn">კალათაში დამატება</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+        <h2>თქვენი კალათა</h2>
+        <button id="close-cart-btn">&times;</button>
+    </div>
+    
+    <div id="cart-items-list" class="cart-items-list">
+        </div>
+
+    <div class="cart-footer">
+        <div class="total-price-row">
+            <span>ჯამი:</span>
+            <span id="cart-total-amount">0</span> GEL
+        </div>
+        <button id="checkout-btn" class="checkout-btn">შეკვეთის გაფორმება</button>
+    </div>
+</div>
+
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="checkout-modal" class="modal">
+    <div class="modal-content checkout-content">
+        <span class="close-modal" id="close-checkout-btn">&times;</span>
+        <h2>შეკვეთის გაფორმება 🌕</h2>
+        <p>გთხოვთ შეავსოთ მონაცემები კურიერისთვის</p>
+        
+        <form id="checkout-form">
+            <div class="input-group">
+                <input type="text" id="cust-name" placeholder="სახელი და გვარი" required>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="cust-phone" placeholder="ტელეფონის ნომერი" required>
+            </div>
+            <div class="input-group">
+                <textarea id="cust-address" placeholder="მიწოდების მისამართი" required></textarea>
+            </div>
+            
+            <div class="order-summary-box">
+                <p>გადასახდელი ჯამი: <strong id="final-total">0</strong> GEL</p>
+            </div>
+            
+            <button type="submit" class="confirm-btn">შეკვეთის დადასტურება</button>
+        </form>
+    </div>
+</div>
+
+<section class="moonlight-divider">
+    <div class="divider-bg-moon"></div> <div class="divider-content fade-in-scroll">
+        <h2 class="divider-message">"Let the Moon guide your path, and the stars light your soul."</h2>
+        <p class="divider-sub">Discover your cosmic rhythm with Manatobeli.</p>
+        <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to Universe ↑</button>
+    </div>
+</section>
+</main>
+
+<footer class="cosmic-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2 class="footer-logo">Manatobeli</h2>
+            <p class="footer-tagline">Nurture your relationship with the universe.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Natal Chart</a></li>
+                <li><a href="#">Moon Calendar</a></li>
+                <li><a href="#" onclick="openInfoModal('contact')">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-social">
+            <h4>Connect</h4>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/manatobeli?igsh=ZGx1emZrdW85NTJ5" target="_blank">Instagram</a>
+                <a href="#" target="_blank">Facebook</a>
+                <a href="mailto:m.mdivani16@gmail.com">Email</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Manatobeli. Made with love and cosmic energy.</p>
+    </div>
+</footer>
+    <script src="script.js"></script>
+    <div id="info-modal" class="modal">
+    <div class="modal-content info-modal-content">
+        <span class="close-modal" id="close-info-btn" onclick="closeInfoModal()">&times;</span>
+        <div id="info-modal-body">
+            </div>
+    </div>
+</div>
+</body>
+</html>
